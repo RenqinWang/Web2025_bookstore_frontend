@@ -61,7 +61,7 @@ const authService = {
         { withCredentials: true });
       
       if (response.data.code === 200) {
-        return true;
+        return response.data.data;
       } else {
         throw new Error(response.data.message || '登出失败');
       }

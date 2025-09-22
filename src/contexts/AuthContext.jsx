@@ -51,7 +51,7 @@ export const AuthProvider = ({ children }) => {
   // 登出方法
   const logout = async () => {
     try {
-      await authService.logout();
+      // const duration = await authService.logout();
       setCurrentUser(null);
       setIsAuthenticated(false);
     } catch (error) {

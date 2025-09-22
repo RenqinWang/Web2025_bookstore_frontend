@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Layout, Menu, Button, Avatar, Dropdown } from 'antd';
+import React, { useState} from 'react';
+import {Layout, Menu, Button, Avatar, Dropdown, message} from 'antd';
 import { 
   BookOutlined, 
   ShoppingCartOutlined, 
@@ -11,21 +11,25 @@ import {
 } from '@ant-design/icons';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import authService from "../services/authService.js";
 
 const { Header, Sider, Content } = Layout;
 
 const MainLayout = ({ children }) => {
   const [collapsed, setCollapsed] = useState(false);
+  // const [loading, setLoading] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { currentUser, logout } = useAuth();
-  
+  const [messageApi, contextHolder] = message.useMessage();
+
   // 处理登出
   const handleLogout = async () => {
     try {
+      const duration = await authService.logout();
+      await messageApi.success(`登出成功！登出耗时：${duration}ms`);
       await logout();
-      navigate('/login');
-    } catch (error) {
+      } catch (error) {
       console.error('登出失败:', error);
     }
   };
@@ -54,6 +58,7 @@ const MainLayout = ({ children }) => {
   
   return (
     <Layout style={{ minHeight: '100vh' }}>
+      {contextHolder}
       <Sider 
         collapsible 
         collapsed={collapsed} 
