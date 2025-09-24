@@ -27,7 +27,7 @@ const MainLayout = ({ children }) => {
   const handleLogout = async () => {
     try {
       const duration = await authService.logout();
-      await messageApi.success(`登出成功！登出耗时：${duration}ms`);
+      await messageApi.success(`登出成功！：会话保持的时间${duration}s`);
       await logout();
       } catch (error) {
       console.error('登出失败:', error);
