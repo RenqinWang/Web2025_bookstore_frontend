@@ -1,4 +1,4 @@
-import React, { useState} from 'react';
+import React, { useState, useEffect} from 'react';
 import {Layout, Menu, Button, Avatar, Dropdown, message} from 'antd';
 import { 
   BookOutlined, 
@@ -22,6 +22,43 @@ const MainLayout = ({ children }) => {
   const navigate = useNavigate();
   const { currentUser, logout } = useAuth();
   const [messageApi, contextHolder] = message.useMessage();
+
+  // 初始化 WebSocket 连接并监听消息
+  useEffect(() => {
+    let ws;
+    try {
+      ws = new WebSocket('ws://localhost:5173/api/ws');
+
+      ws.onopen = () => {
+        // 连接建立成功
+      };
+
+      ws.onmessage = (event) => {
+        const payload = typeof event.data === 'string' ? event.data : JSON.stringify(event.data);
+        messageApi.info(payload || '收到一条新消息');
+      };
+
+      ws.onerror = (error) => {
+        console.error('WebSocket 发生错误:', error);
+      };
+
+      ws.onclose = () => {
+        // 连接关闭
+      };
+    } catch (err) {
+      console.error('WebSocket 连接失败:', err);
+    }
+
+    return () => {
+      try {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          ws.close();
+        }
+      } catch (_) {
+        // ignore
+      }
+    };
+  }, [messageApi]);
 
   // 处理登出
   const handleLogout = async () => {
