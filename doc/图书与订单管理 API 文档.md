@@ -26,6 +26,17 @@ http://localhost:5173/api
 
 对于需要用户身份的接口（如购物车、收藏、订单相关接口），客户端无需在请求头中手动添加认证信息。浏览器会自动在 HTTP 请求的 `Cookie` 头部中携带包含 Session ID 的 Cookie。服务器端通过解析 Session ID 来识别用户身份。
 
+#### 1.4 WebSocket 连接方式（重要变更）
+
+- **连接地址**：`ws://localhost:5173/api/ws?user=<用户名或用户ID>`
+- **说明**：前端建立 WebSocket 连接时，必须通过 `user` 查询参数携带用户标识，例如：
+
+  ```
+  ws://localhost:5173/api/ws?user=alice
+  ```
+
+- **消息推送策略**：当某笔订单被消费并创建成功后，服务器仅向所有使用相同 `user`（如 `user=alice`）建立的 WebSocket 连接推送通知。
+
 ### 2. 书籍相关接口
 
 #### 2.1 获取书籍列表
@@ -661,15 +672,10 @@ http://localhost:5173/api
 
   ```
   {
+    "user": "alice", // 必填，需与 WebSocket 连接参数一致
     "items": [
-      {
-        "book_id": 1,
-        "quantity": 2
-      },
-      {
-        "book_id": 3,
-        "quantity": 1
-      }
+      { "book_id": 1, "quantity": 2 },
+      { "book_id": 3, "quantity": 1 }
     ],
     "shipping_address": "上海市闵行区东川路800号",
     "contact_name": "张三",

@@ -113,6 +113,7 @@ const Cart = () => {
     try {
       // 准备订单数据
       const orderData = {
+        user: currentUser?.username || currentUser?.id,
         items: cartItems.map(item => ({
           book_id: item.book.id,
           quantity: item.quantity

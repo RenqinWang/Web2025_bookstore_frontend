@@ -25,9 +25,11 @@ const MainLayout = ({ children }) => {
 
   // 初始化 WebSocket 连接并监听消息
   useEffect(() => {
+    if (!currentUser) return;
     let ws;
     try {
-      ws = new WebSocket('ws://localhost:5173/api/ws');
+      const userParam = encodeURIComponent(currentUser.username || currentUser.id);
+      ws = new WebSocket(`ws://localhost:5173/api/ws?user=${userParam}`);
 
       ws.onopen = () => {
         // 连接建立成功
@@ -58,7 +60,7 @@ const MainLayout = ({ children }) => {
         // ignore
       }
     };
-  }, [messageApi]);
+  }, [currentUser]);
 
   // 处理登出
   const handleLogout = async () => {
