@@ -79,6 +79,31 @@ const bookService = {
   },
 
   /**
+   * 根据标签检索图书（标签图谱扩展搜索）
+   * @param {string} tag 标签名称
+   * @returns {Promise} 标签检索结果
+   */
+  getBooksByTag: async (tag) => {
+    try {
+      console.log('调用 getBooksByTag API, tag:', tag);
+      const response = await axios.get(`${API_URL}/books/tags/search`, {
+        params: { tag },
+        withCredentials: true
+      });
+
+      console.log('getBooksByTag API 响应:', response.data);
+      if (response.data.code === 200) {
+        return response.data.data;
+      } else {
+        throw new Error(response.data.message || '标签检索失败');
+      }
+    } catch (error) {
+      console.error('标签检索错误:', error);
+      throw error;
+    }
+  },
+
+  /**
    * 添加图书（仅管理员）
    * @param {Object} bookData 图书数据
    * @returns {Promise} 新增图书数据

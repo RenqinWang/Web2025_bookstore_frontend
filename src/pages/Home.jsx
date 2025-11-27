@@ -27,11 +27,26 @@ const Home = () => {
   const navigate = useNavigate();
   const [searchText, setSearchText] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
+  const [tagFilter, setTagFilter] = useState('all');
   const [categories, setCategories] = useState([]);
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [messageApi, contextHolder] = message.useMessage();
+
+  // 可选的标签列表（示例，可根据需要扩展）
+  const TAG_OPTIONS = [
+    'Literary_Fiction',
+    'Dystopian',
+    'Magical_Realism',
+    'Sci_Fi',
+    'History',
+    'Business',
+    'Magazine',
+    'Computer_Science',
+    'Popular_Science',
+    'Algorithms'
+  ];
   
   // 获取所有类别用于筛选
   useEffect(() => {
@@ -76,6 +91,25 @@ const Home = () => {
         }
         
         console.log('请求参数:', params);
+        // 如果选择了标签，优先使用标签检索接口（标签筛选与类别无关）
+        if (tagFilter && tagFilter !== 'all') {
+          const tagData = await bookService.getBooksByTag(tagFilter);
+          console.log('标签检索结果:', tagData);
+
+          if (tagData && tagData.books && Array.isArray(tagData.books)) {
+            setBooks(tagData.books);
+          } else if (Array.isArray(tagData)) {
+            setBooks(tagData);
+          } else {
+            console.error('标签检索返回图书数据格式不正确:', tagData);
+            setBooks([]);
+            setError('标签检索返回图书数据格式不正确');
+          }
+
+          setLoading(false);
+          return;
+        }
+
         const data = await bookService.getBooks(params);
         console.log('获取到的图书数据:', data);
         
@@ -118,6 +152,11 @@ const Home = () => {
   const handleCategoryChange = (value) => {
     setCategoryFilter(value);
   };
+
+  // 处理标签筛选
+  const handleTagChange = (value) => {
+    setTagFilter(value);
+  };
   
   return (
     <div style={{ marginTop: 32 }}>
@@ -150,6 +189,19 @@ const Home = () => {
             ) : (
               <Option value="loading" disabled>加载中...</Option>
             )}
+          </Select>
+          {/* 标签筛选（与类别无关） */}
+          <Select
+            placeholder="选择标签 (可选)"
+            style={{ width: '100%', marginTop: 8 }}
+            value={tagFilter}
+            onChange={handleTagChange}
+            size="large"
+          >
+            <Option value="all">全部标签</Option>
+            {TAG_OPTIONS.map(tag => (
+              <Option key={tag} value={tag}>{tag}</Option>
+            ))}
           </Select>
         </Col>
       </Row>
