@@ -141,7 +141,7 @@ const Home = () => {
     }, 500);
     
     return () => clearTimeout(debounceTimer);
-  }, [searchText, categoryFilter, messageApi]);
+  }, [searchText, categoryFilter, tagFilter, messageApi]);
   
   // 处理搜索
   const handleSearch = (value) => {
