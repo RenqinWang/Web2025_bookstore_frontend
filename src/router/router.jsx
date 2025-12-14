@@ -12,6 +12,7 @@ import BookManagement from '../pages/BookManagement';
 import UserManagement from '../pages/UserManagement';
 import Statistics from '../pages/Statistics';
 import OrderManagement from '../pages/OrderManagement';
+import AIChat from '../pages/AIChat';
 
 // 权限控制组件
 const PrivateRoute = ({ children }) => {
@@ -142,6 +143,17 @@ export default function Routers() {
                                 <OrderManagement />
                                 </MainLayout>
                             </AdminRoute>
+                        </PrivateRoute>
+                        } 
+                    />
+
+                    <Route 
+                        path="/chat" 
+                        element={
+                        <PrivateRoute>
+                            <MainLayout>
+                            <AIChat />
+                            </MainLayout>
                         </PrivateRoute>
                         } 
                     />

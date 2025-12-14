@@ -7,7 +7,8 @@ import {
   UserOutlined,
   LogoutOutlined,
   MenuUnfoldOutlined,
-  MenuFoldOutlined
+  MenuFoldOutlined,
+  RobotOutlined
 } from '@ant-design/icons';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
@@ -79,6 +80,11 @@ const MainLayout = ({ children }) => {
               key: '/',
               icon: <BookOutlined />,
               label: <Link to="/">书籍列表</Link>,
+            },
+            {
+              key: '/chat',
+              icon: <RobotOutlined />,
+              label: <Link to="/chat">AI 助手</Link>,
             },
             
             {
