@@ -11,11 +11,7 @@ export const SEARCH_BOOKS_BY_TITLE = `
         author
         price
         coverUrl
-        description
-        rating
         stock
-        isbn
-        status
         category {
           id
           name
